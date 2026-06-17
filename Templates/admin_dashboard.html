@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+</head>
+<body>
+
+<h1>Admin Dashboard</h1>
+<a href="/add_company">Add Company</a>
+<br><br>
+
+<a href="/view_companies">View Companies</a>
+<br><br>
+
+<a href="/view_applications">View Applications</a>
+
+<br><br>
+<h3>Registered Students</h3>
+
+<table border="1" cellpadding="10">
+
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Branch</th>
+    <th>CGPA</th>
+    <th>Action</th>
+</tr>
+
+{% for student in students %}
+
+<tr>
+    <td>{{ student[0] }}</td>
+    <td>{{ student[1] }}</td>
+    <td>{{ student[2] }}</td>
+    <td>{{ student[3] }}</td>
+    <td>{{ student[4] }}</td>
+
+    <td>
+    <a href="/delete_student/{{ student[0] }}">
+        Delete
+    </a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/admin_logout">Logout</a>
+
+</body>
+</html>

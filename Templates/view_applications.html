@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Applications</title>
+</head>
+<body>
+
+<h1>Student Applications</h1>
+
+<table border="1" cellpadding="10">
+
+<tr>
+    <th>Student Name</th>
+    <th>Company Name</th>
+</tr>
+
+{% for app in applications %}
+
+<tr>
+    <td>{{ app[0] }}</td>
+    <td>{{ app[1] }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/admin_dashboard">Back</a>
+
+</body>
+</html>

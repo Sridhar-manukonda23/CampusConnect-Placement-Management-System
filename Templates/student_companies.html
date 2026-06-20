@@ -1,46 +1,184 @@
 <!DOCTYPE html>
-<html>
+
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Available Companies</title>
+
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+    body{
+        background:#f8f9fa;
+    }
+
+    .company-card{
+        border:none;
+        border-radius:20px;
+        transition:0.3s;
+    }
+
+    .company-card:hover{
+        transform:translateY(-8px);
+    }
+
+    footer{
+        background:#212529;
+        color:white;
+        text-align:center;
+        padding:20px;
+        margin-top:60px;
+    }
+
+</style>
+
+
 </head>
+
 <body>
 
-<h1>Available Companies</h1>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+    <div class="container">
 
-<table border="1" cellpadding="10">
 
-<tr>
-    <th>ID</th>
-    <th>Company</th>
-    <th>Role</th>
-    <th>Package</th>
-    <th>CGPA Required</th>
-    <th>Action</th>
-</tr>
+    <a class="navbar-brand fw-bold fs-3 text-info" href="/">
+        <i class="fas fa-graduation-cap"></i>
+        CampusConnect
+    </a>
 
-{% for company in companies %}
+</div>
 
-<tr>
-    <td>{{ company[0] }}</td>
-    <td>{{ company[1] }}</td>
-    <td>{{ company[2] }}</td>
-    <td>{{ company[3] }}</td>
-    <td>{{ company[4] }}</td>
 
-    <td>
-        <a href="/apply/{{ company[0] }}">
-            Apply
-        </a>
-    </td>
-</tr>
+</nav>
 
-{% endfor %}
+<div class="container mt-5">
 
-</table>
 
-<br>
+<h1 class="text-center mb-4">
+    Available Companies
+</h1>
+{% if success %}
 
-<a href="/dashboard">Back</a>
+<div class="alert alert-success alert-dismissible fade show">
+
+<strong>Success!</strong>
+Application submitted successfully.
+
+<button type="button"
+        class="btn-close"
+        data-bs-dismiss="alert">
+</button>
+
+</div>
+
+{% endif %}
+
+<div class="row">
+
+    {% for company in companies %}
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card company-card shadow h-100">
+
+            <div class="card-body">
+
+                <h3 class="text-primary">
+                    {{ company[1] }}
+                </h3>
+
+                <hr>
+
+                <p>
+                    <strong>Role:</strong>
+                    {{ company[2] }}
+                </p>
+
+                <p>
+                    <strong>Package:</strong>
+                    {{ company[3] }} LPA
+                </p>
+
+                <p>
+                    <strong>Required CGPA:</strong>
+                    {{ company[4] }}
+                </p>
+
+                {% if company[0] in applied_companies %}
+
+                {% if applied_companies[company[0]] == 'Selected' %}
+
+                    <button class="btn btn-success" disabled>
+                        Selected ✓
+                    </button>
+
+                {% elif applied_companies[company[0]] == 'Rejected' %}
+
+                    <button class="btn btn-danger" disabled>
+                        Rejected ✗
+                    </button>
+
+                {% else %}
+
+                    <button class="btn btn-warning text-dark" disabled>
+                        Pending ⏳
+                    </button>
+
+                {% endif %}
+
+            {% else %}
+
+            <a href="/apply/{{ company[0] }}"
+            class="btn btn-primary">
+                Apply Now
+            </a>
+
+            {% endif %}
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<div class="text-center mt-4">
+
+    <a href="/dashboard"
+    class="btn btn-secondary">
+
+        Back to Dashboard
+
+    </a>
+
+</div>
+
+
+</div>
+
+<footer>
+
+
+<h5>CampusConnect</h5>
+
+<p>
+    Smart Placement Management System for Colleges
+</p>
+
+<p>
+    © 2026 All Rights Reserved
+</p>
+
+
+</footer>
 
 </body>
 </html>

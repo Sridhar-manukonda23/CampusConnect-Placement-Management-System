@@ -1,24 +1,259 @@
 <!DOCTYPE html>
-<html>
+
+<html lang="en">
 <head>
-    <title>Dashboard</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+    body{
+        background:#f8f9fa;
+    }
+
+    .dashboard-card{
+        border:none;
+        border-radius:15px;
+        transition:0.3s;
+    }
+
+    .dashboard-card:hover{
+        transform:translateY(-5px);
+    }
+
+    .dashboard-card{
+    height: 250px;
+}
+    footer{
+        background:#212529;
+        color:white;
+        text-align:center;
+        padding:20px;
+        margin-top:60px;
+    }
+
+</style>
+
+
 </head>
+
 <body>
 
-    <h1>Welcome {{ name }}</h1>
-
-    <h3>Student Dashboard</h3>
-
-    <p>Login Successful</p>
-
-    
-    <a href="/student_companies">View Companies</a>
-
-    <br><br>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+    <div class="container">
 
 
-    <a href="/logout">Logout</a>
-    
+    <a class="navbar-brand fw-bold fs-3 text-info" href="/">
+        <i class="fas fa-graduation-cap"></i>
+        CampusConnect
+    </a>
+
+    <div class="ms-auto">
+
+    <span class="text-white me-3">
+        Welcome, {{ name }}
+    </span>
+
+    <a href="/logout"
+       class="btn btn-danger btn-sm">
+
+        Logout
+
+    </a>
+
+</div>
+
+</div>
+
+
+</nav>
+
+<div class="container mt-5">
+
+
+<div class="bg-primary text-white p-4 rounded shadow">    <h2 class="fw-bold">
+        Welcome Back, {{ name }} 👋
+    </h2>
+
+    <p class="lead">
+        Manage your placement activities and explore opportunities.
+    </p>
+
+</div>
+
+<div class="row mt-4">
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card shadow border-0">
+
+            <div class="card-body text-center">
+
+                <h2>{{ total_applications }}</h2>
+
+                <p class="text-muted">
+                    Applications
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card shadow border-0">
+
+            <div class="card-body text-center">
+
+                <h2 class="text-success">
+                    {{ selected }}
+                </h2>
+
+                <p class="text-muted">
+                    Selected
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card shadow border-0">
+
+            <div class="card-body text-center">
+
+                <h2 class="text-warning">
+                    {{ pending }}
+                </h2>
+
+                <p class="text-muted">
+                    Pending
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+    <div class="col-md-3 mb-3">
+
+    <div class="card shadow border-0">
+
+        <div class="card-body text-center">
+
+            <h2 class="text-danger">
+                {{ rejected }}
+            </h2>
+
+            <p class="text-muted">
+                Rejected
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+<div class="row mt-4">
+
+    <div class="col-md-6 mb-4">
+
+        <div class="card dashboard-card shadow">
+
+            <div class="card-body text-center">
+
+                <i class="fas fa-building fa-3x text-primary mb-3"></i>
+
+                <h3>Available Companies</h3>
+
+                <p>
+                    View recruiting companies and apply for opportunities.
+                </p>
+
+                <a href="/student_companies"
+                class="btn btn-primary">
+                    View Companies
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6 mb-4">
+
+    <div class="card dashboard-card shadow">
+
+        <div class="card-body text-center">
+
+            <i class="fas fa-user-graduate fa-3x text-success mb-3"></i>
+
+            <h3>Student Profile</h3>
+
+            <p>
+                View your profile information and placement activity summary.
+            </p>
+
+            <div class="mt-3">
+
+                <div class="mt-4">
+
+    <div class="row text-center">
+
+        <div class="col-4">
+            <h5>{{ total_applications }}</h5>
+            <small>Applications</small>
+        </div>
+
+        <div class="col-4">
+            <h5>{{ selected }}</h5>
+            <small>Selected</small>
+        </div>
+
+        <div class="col-4">
+            <h5 class="text-success">Active</h5>
+            <small>Status</small>
+        </div>
+        
+
+    </div>
+
+</div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+</div>
+
+<footer>
+    <h5>CampusConnect</h5>
+    <p>Smart Placement Management System for Colleges</p>
+    <p>© 2026 All Rights Reserved</p>
+</footer>
 
 </body>
 </html>

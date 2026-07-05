@@ -265,7 +265,7 @@ http://127.0.0.1:5000
 ### Connect with Me
 
 - 🔗 GitHub: https://github.com/Sridhar-manukonda23
-- 💼 LinkedIn: https://www.linkedin.com/in/manukonda-sridhar-9b04263a7/
+- 💼 LinkedIn: https://www.linkedin.com/in/sridhar-manukonda-9b04263a7/
 
 ---
 

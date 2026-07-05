@@ -1,161 +1,239 @@
 # 🎓 CampusConnect - Placement Management System
 
-## 📌 Project Overview
+<div align="center">
 
-CampusConnect is a web-based Placement Management System developed using Python, Flask, SQLite, HTML, CSS, and Bootstrap.
+![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python)
+![Flask](https://img.shields.io/badge/Flask-Web%20Framework-black?logo=flask)
+![SQLite](https://img.shields.io/badge/Database-SQLite-blue?logo=sqlite)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5-purple?logo=bootstrap)
+![License](https://img.shields.io/badge/License-Educational-green)
 
-The system helps colleges manage placement activities efficiently by providing separate portals for Students, Admins, and Super Admins.
+### A Web-Based Placement Management System for Colleges
 
-Students can view companies, apply for jobs based on eligibility criteria, and track their application status. Administrators can manage companies, applications, and student records through an interactive dashboard.
+Manage students, companies, placement drives, job applications, and recruitment activities through a centralized platform.
 
----
+🌐 **Live Demo:** https://campusconnect-placement-management-system.onrender.com
 
-## 🚀 Features
-
-### 👨‍🎓 Student Module
-
-* Student Registration
-* Student Login & Logout
-* View Available Companies
-* Apply for Companies
-* CGPA Eligibility Verification
-* Track Application Status
-
-  * Pending
-  * Selected
-  * Rejected
-* Dashboard with Statistics
-
-### 👨‍💼 Admin Module
-
-* Admin Login & Logout
-* Dashboard Analytics
-* Search Students
-* Add Companies
-* Edit Companies
-* Delete Companies
-* View Applications
-* Update Application Status
-
-### 👑 Super Admin Module
-
-* Add New Admins
-* View Admins
-* Delete Admins
-* Role-Based Access Control
+</div>
 
 ---
 
-## 🛠️ Tech Stack
+# 📌 Project Overview
 
-### Backend
+CampusConnect is a web-based **Placement Management System** developed using **Python, Flask, SQLite, HTML, CSS, Bootstrap, and JavaScript**.
 
-* Python
-* Flask
-
-### Database
-
-* SQLite
-
-### Frontend
-
-* HTML
-* CSS
-* Bootstrap 5
-
-### Tools
-
-* Git
-* GitHub
-* VS Code
+The system simplifies campus recruitment by providing dedicated portals for **Students, Admins, and Super Admins**. Students can explore placement opportunities, apply for eligible companies, and track their application status, while administrators can efficiently manage placement drives, student records, and recruitment processes.
 
 ---
 
-## 🗄️ Database Tables
+# 🚀 Live Demo
+
+### 🌍 Website
+
+https://campusconnect-placement-management-system.onrender.com
+
+---
+
+# ✨ Features
+
+## 👨‍🎓 Student Module
+
+- Student Registration & Login
+- Secure Authentication
+- View Available Companies
+- Apply for Jobs
+- CGPA Eligibility Verification
+- Track Application Status
+- Student Dashboard
+
+---
+
+## 👨‍💼 Admin Module
+
+- Admin Login
+- Dashboard Analytics
+- Manage Companies
+- View Student Applications
+- Update Application Status
+- Search Students
+- Delete Companies
+
+---
+
+## 👑 Super Admin Module
+
+- Add New Admins
+- View Admin List
+- Delete Admins
+- Role-Based Access Control
+
+---
+
+## 📊 Dashboard
+
+- Total Students
+- Total Companies
+- Total Applications
+- Placement Statistics
+- Recruitment Overview
+
+---
+
+## 🔐 Security Features
+
+- Role-Based Authentication
+- Session Management
+- Duplicate Application Prevention
+- Eligibility Verification
+- Secure Login System
+
+---
+
+# 🛠️ Tech Stack
+
+| Category | Technologies |
+|----------|--------------|
+| Language | Python |
+| Backend | Flask |
+| Database | SQLite |
+| Frontend | HTML5, CSS3, Bootstrap 5, JavaScript |
+| Version Control | Git, GitHub |
+| IDE | VS Code |
+| Deployment | Render |
+
+---
+
+# 🗄️ Database Design
 
 ### Students
 
-* id
-* name
-* email
-* branch
-* cgpa
-* password
+- ID
+- Name
+- Email
+- Branch
+- CGPA
+- Password
 
 ### Admins
 
-* id
-* username
-* password
-* role
+- ID
+- Username
+- Password
+- Role
 
 ### Companies
 
-* id
-* company_name
-* role
-* package
-* cgpa_required
+- Company Name
+- Job Role
+- Package
+- Required CGPA
 
 ### Applications
 
-* id
-* student_id
-* company_id
-* status
+- Student ID
+- Company ID
+- Application Status
 
 ---
 
-## 🔐 Key Functionalities
+# 🏗️ System Architecture
 
-* Role-Based Authentication
-* Eligibility Checking Using CGPA
-* Application Status Management
-* Dashboard Analytics
-* Duplicate Application Prevention
-* Secure Session Management
+```text
+                 Student/Admin
+
+                       │
+
+                       ▼
+
+            Flask Web Application
+
+         ┌─────────────┴─────────────┐
+
+         ▼                           ▼
+
+     SQLite Database          Authentication
+
+         │                           │
+
+         └─────────────┬─────────────┘
+
+                       ▼
+
+             Placement Management
+
+        Students | Companies | Applications
+```
 
 ---
 
-## 📸 Screenshots
+# 📁 Project Structure
+
+```text
+CampusConnect/
+
+│── app.py
+│── placement.db
+│── requirements.txt
+│── runtime.txt
+
+├── static/
+│   ├── css/
+│   ├── js/
+│   └── images/
+
+├── templates/
+│   ├── index.html
+│   ├── login.html
+│   ├── register.html
+│   ├── dashboard.html
+│   ├── companies.html
+│   ├── applications.html
+│   ├── admin_dashboard.html
+│   └── ...
+```
+
+---
+
+# 📸 Screenshots
 
 Add screenshots of:
 
-1. Home Page
-2. Student Dashboard
-3. Admin Dashboard
-4. Companies Page
-5. Applications Page
+- 🏠 Home Page
+- 👨‍🎓 Student Dashboard
+- 👨‍💼 Admin Dashboard
+- 🏢 Companies Page
+- 📄 Applications Page
+- 📊 Placement Dashboard
 
 ---
 
-## ▶️ How to Run
+# ⚙️ Installation
 
-1. Clone the repository
+### Clone Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/Sridhar-manukonda23/CampusConnect-Placement-Management-System.git
 ```
 
-2. Move into project folder
+### Navigate to Project
 
 ```bash
 cd CampusConnect-Placement-Management-System
 ```
 
-3. Create Database
+### Install Dependencies
 
 ```bash
-python database.py
+pip install -r requirements.txt
 ```
 
-4. Run Application
+### Run Application
 
 ```bash
 python app.py
 ```
 
-5. Open Browser
+Open your browser:
 
 ```text
 http://127.0.0.1:5000
@@ -163,20 +241,46 @@ http://127.0.0.1:5000
 
 ---
 
-## 📈 Future Enhancements
+# 🎯 Future Enhancements
 
-* Resume Upload
-* Email Notifications
-* Placement Reports
-* Interview Scheduling
-* Company Search Filters
+- Resume Upload
+- Email Notifications
+- Interview Scheduling
+- Company Search Filters
+- Placement Reports
+- Student Profile Management
+- Multi-College Support
+- Cloud Database Integration
 
 ---
 
-## 👨‍💻 Developed By
+# 👨‍💻 Developer
 
-**Manukonda Sridhar**
+## Manukonda Sridhar
 
-B.Tech - Computer Science & Engineering
+**B.Tech - Computer Science & Engineering**
 
-Raghu Engineering College
+📍 Raghu Engineering College
+
+### Connect with Me
+
+- 🔗 GitHub: https://github.com/Sridhar-manukonda23
+- 💼 LinkedIn: https://www.linkedin.com/in/manukonda-sridhar-9b04263a7/
+
+---
+
+# 📜 License
+
+This project is developed for educational purposes.
+
+It demonstrates the implementation of a real-world Placement Management System using Python and Flask.
+
+---
+
+<div align="center">
+
+### ⭐ If you found this project helpful, please consider giving it a Star!
+
+Made with ❤️ by **Manukonda Sridhar**
+
+</div>

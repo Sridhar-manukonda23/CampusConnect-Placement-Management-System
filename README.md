@@ -194,18 +194,6 @@ CampusConnect/
 
 ---
 
-# 📸 Screenshots
-
-Add screenshots of:
-
-- 🏠 Home Page
-- 👨‍🎓 Student Dashboard
-- 👨‍💼 Admin Dashboard
-- 🏢 Companies Page
-- 📄 Applications Page
-- 📊 Placement Dashboard
-
----
 
 # ⚙️ Installation
 
